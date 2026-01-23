@@ -1,0 +1,5 @@
+#!/bin/bash
+a=3
+b=5
+sum=$((a+b))
+echo "Sum of $a and $b is: $sum" 

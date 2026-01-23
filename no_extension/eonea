@@ -1,0 +1,4 @@
+#!/bin/bash
+x=10
+echo " The value of x is: $x "
+

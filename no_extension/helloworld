@@ -1,0 +1,98 @@
+#!/bin/bash
+
+# Colors
+CYAN='\033[96m'
+PURPLE='\033[95m'
+PINK='\033[38;5;213m'
+GOLD='\033[38;5;220m'
+GREEN='\033[92m'
+BLUE='\033[94m'
+RESET='\033[0m'
+BOLD='\033[1m'
+
+clear
+
+# Gradient title animation
+sleep 0.2
+echo -e "${BOLD}${PINK}"
+echo "    ██╗    ██╗███████╗██╗      ██████╗ ██████╗ ███╗   ███╗███████╗"
+sleep 0.1
+echo "    ██║    ██║██╔════╝██║     ██╔════╝██╔═══██╗████╗ ████║██╔════╝"
+sleep 0.1
+echo "    ██║ █╗ ██║█████╗  ██║     ██║     ██║   ██║██╔████╔██║█████╗  "
+sleep 0.1
+echo "    ██║███╗██║██╔══╝  ██║     ██║     ██║   ██║██║╚██╔╝██║██╔══╝  "
+sleep 0.1
+echo "    ╚███╔███╔╝███████╗███████╗╚██████╗╚██████╔╝██║ ╚═╝ ██║███████╗"
+sleep 0.1
+echo "     ╚══╝╚══╝ ╚══════╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝     ╚═╝╚══════╝"
+echo -e "${RESET}"
+sleep 0.3
+
+# Sparkle effect
+echo -e "${GOLD}           ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦${RESET}\n"
+sleep 0.3
+
+# Username display with glow effect
+USERNAME=$(whoami)
+echo -e "${CYAN}              ╭─────────────────────────────────╮${RESET}"
+echo -e "${CYAN}              │                                 │${RESET}"
+echo -ne "${CYAN}              │  ${RESET}${BOLD}${PURPLE}👤 User:${RESET} "
+
+# Type username with color gradient
+for (( i=0; i<${#USERNAME}; i++ )); do
+    echo -ne "${BOLD}${PINK}${USERNAME:$i:1}${RESET}"
+    sleep 0.1
+done
+
+# Pad the line
+padding=$((22 - ${#USERNAME}))
+printf "%${padding}s"
+echo -e "${CYAN}│${RESET}"
+
+echo -e "${CYAN}              │                                 │${RESET}"
+echo -e "${CYAN}              ╰─────────────────────────────────╯${RESET}\n"
+sleep 0.4
+
+# Date display with smooth animation
+CURRENT_DATE=$(date "+%A, %B %d, %Y")
+CURRENT_TIME=$(date "+%I:%M:%S %p")
+
+echo -e "${PURPLE}              ╭─────────────────────────────────╮${RESET}"
+echo -e "${PURPLE}              │                                 │${RESET}"
+echo -ne "${PURPLE}             │  ${RESET}${BOLD}${CYAN}📅 Date:${RESET} "
+
+# Display date with fade-in
+echo -ne "${BOLD}${GOLD}"
+for (( i=0; i<${#CURRENT_DATE}; i++ )); do
+    echo -n "${CURRENT_DATE:$i:1}"
+    sleep 0.05
+done
+echo -e "${RESET}"
+
+echo -e "${PURPLE}              │                                 │${RESET}"
+echo -ne "${PURPLE}             │  ${RESET}${BOLD}${CYAN}🕐 Time:${RESET} "
+
+# Display time with glow
+echo -ne "${BOLD}${GREEN}"
+for (( i=0; i<${#CURRENT_TIME}; i++ )); do
+    echo -n "${CURRENT_TIME:$i:1}"
+    sleep 0.05
+done
+
+# Pad the line for time
+time_padding=$((21 - ${#CURRENT_TIME}))
+printf "%${time_padding}s"
+echo -e "${PURPLE}│${RESET}"
+
+echo -e "${PURPLE}              │                                 │${RESET}"
+echo -e "${PURPLE}              ╰─────────────────────────────────╯${RESET}\n"
+sleep 0.3
+
+# Glowing stars effect
+echo -e "${GOLD}           ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧ ✦${RESET}\n"
+
+# Final message with shimmer
+echo -ne "                    ${BOLD}${PINK}Have an ${PURPLE}amazing ${CYAN}day${RESET}"
+sleep 0.2
+echo -e " ${GOLD}✨${RESET}\n"

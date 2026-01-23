@@ -1,0 +1,11 @@
+#!/bin/bash
+
+if [ $# -eq 0 ]; then
+    echo "Usage: mycal <expression>"
+    echo "Examples: mycal 2-4, mycal 4+2, mycal 7/8, mycal 3*7"
+    exit 1
+fi
+
+expression="$1"
+result=$(echo "scale=2; $expression" | bc)
+echo "$expression = $result"

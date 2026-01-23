@@ -1,0 +1,6 @@
+#!/bin/bash
+a=20
+b=5
+division=$((a/b))
+echo "Division of $a by $b is: $division"
+
